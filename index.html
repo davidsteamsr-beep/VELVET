@@ -71,16 +71,17 @@
     .menu-toggle{display:none;background:none;border:0;color:var(--cream);font-size:24px}
     /* Hero */
     .hero{min-height:760px;height:100svh;max-height:1000px;position:relative;display:flex;align-items:center;overflow:hidden;background:#090909}
-    .hero-bg{position:absolute;inset:0 0 0 24%;background-image:linear-gradient(90deg,#0b0b0b 0%,rgba(11,11,11,.86) 13%,rgba(11,11,11,.58) 58%,rgba(11,11,11,.55) 100%),linear-gradient(0deg,#0b0b0b 0%,transparent 34%),url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=2200&q=88");background-size:cover;background-position:center 36%;filter:saturate(.5) brightness(.6) contrast(1.08);transform:scale(1.04);animation:heroZoom 12s ease-out forwards}
+    .hero-bg{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(11,11,11,.7) 0%,rgba(11,11,11,.38) 30%,rgba(11,11,11,.38) 70%,rgba(11,11,11,.7) 100%),linear-gradient(0deg,#0b0b0b 0%,transparent 34%),url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=2200&q=88");background-size:cover;background-position:center 36%;filter:saturate(.55) brightness(.88) contrast(1.08);transform:scale(1.04);animation:heroZoom 12s ease-out forwards}
     @keyframes heroZoom{to{transform:scale(1)}}
-    .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(0,0,0,.2) 10%,rgba(0,0,0,.6) 80%);pointer-events:none}
-    .hero-content{position:relative;z-index:2;padding-top:80px;max-width:720px}
-    .hero .eyebrow{margin-bottom:28px}
-    .hero h1{font-size:clamp(68px,8.8vw,124px);margin:0 0 30px;line-height:.96;letter-spacing:-.025em;max-width:700px}
+    .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(0,0,0,.08) 10%,rgba(0,0,0,.4) 80%);pointer-events:none}
+    .hero-content{position:relative;z-index:2;padding-top:80px;max-width:860px;margin:0 auto;text-align:center}
+    .hero .eyebrow{margin-bottom:28px;justify-content:center}
+    .hero .eyebrow:before{content:"";height:1px;width:62px;background:var(--gold);opacity:.7}
+    .hero h1{font-size:clamp(68px,8.8vw,124px);margin:0 auto 30px;line-height:.96;letter-spacing:-.025em;max-width:860px}
     .hero h1 span{display:block}
-    .hero h1,.hero-copy{text-shadow:0 2px 26px rgba(0,0,0,.65)}
-    .hero h1 .line2{color:var(--gold);padding-left:clamp(0px,5vw,68px)}
-    .hero-copy{max-width:430px;color:#e0dacf;font-size:13px;line-height:1.95;letter-spacing:.005em;margin:0 0 34px}
+    .hero h1,.hero-copy,.hero .eyebrow{text-shadow:0 1px 3px rgba(0,0,0,.5),0 2px 28px rgba(0,0,0,.85)}
+    .hero h1 .line2{color:var(--gold)}
+    .hero-copy{max-width:460px;color:#ece6db;font-size:13px;line-height:1.95;letter-spacing:.005em;margin:0 auto 34px}
     .hero-bottom{position:absolute;z-index:2;bottom:40px;left:0;right:0;display:flex;align-items:end;justify-content:space-between}
     .hero-index{display:flex;align-items:center;gap:15px;color:var(--muted);font-family:var(--display);font-size:13px;letter-spacing:.1em}
     .hero-index:before{content:"";width:1px;height:62px;background:var(--gold)}
@@ -188,7 +189,7 @@
     @media(max-width:900px){
       .container{width:min(100% - 48px,var(--wrap))}
       .nav-links{gap:17px}.nav-links a{font-size:9px}
-      .hero-bg{left:10%;background-position:58% center}
+      .hero-bg{background-position:58% center}
       .about-grid{gap:45px}
       .booking-grid{gap:45px}
       .master-photo{height:340px}
@@ -213,7 +214,7 @@
       .nav-actions .btn{display:none}
       .menu-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-size:20px;line-height:1}
       .hero{min-height:720px;height:92svh;max-height:900px;align-items:flex-end;padding-bottom:90px}
-      .hero-bg{inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.6)),linear-gradient(0deg,#0b0b0b 0%,transparent 65%),url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=85");background-position:58% center}
+      .hero-bg{inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.35)),linear-gradient(0deg,#0b0b0b 0%,transparent 65%),url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=85");background-position:58% center}
       .hero-content{padding-top:100px}
       .hero .eyebrow{font-size:8px;margin-bottom:22px}
       .hero h1{font-size:clamp(58px,14.5vw,88px);line-height:1.02;letter-spacing:-.02em;margin-bottom:24px}
@@ -252,6 +253,7 @@
       .eyebrow{justify-content:center}
       .eyebrow:before{content:"";height:1px;width:28px;background:var(--gold);opacity:.7}
       .eyebrow:after{width:28px}
+      .hero .eyebrow:before{width:28px}
       .hero{text-align:center}
       .hero h1{white-space:nowrap;font-size:9.4vw;max-width:none;letter-spacing:-.01em}
       .hero h1 span{display:inline}
@@ -318,7 +320,7 @@
         </div>
         <div class="services-grid">
           <article class="service-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85" alt="Мужская стрижка"><div class="service-info"><div class="service-num">01 / HAIR</div><h3>Мужская стрижка</h3><div class="service-meta"><span>60 минут</span><strong>от 2 500 ₽</strong></div></div></article>
-          <article class="service-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1494873446894-adbfecfc407a?auto=format&fit=crop&w=900&q=85" alt="Стрижка бороды"><div class="service-info"><div class="service-num">02 / BEARD</div><h3>Оформление бороды</h3><div class="service-meta"><span>30 минут</span><strong>от 1 500 ₽</strong></div></div></article>
+          <article class="service-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85" alt="Моделирование бороды"><div class="service-info"><div class="service-num">02 / BEARD</div><h3>Оформление бороды</h3><div class="service-meta"><span>30 минут</span><strong>от 1 500 ₽</strong></div></div></article>
           <article class="service-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85" alt="Классическое бритье"><div class="service-info"><div class="service-num">03 / RITUAL</div><h3>Королевское бритьё</h3><div class="service-meta"><span>45 минут</span><strong>от 2 000 ₽</strong></div></div></article>
         </div>
       </div>
