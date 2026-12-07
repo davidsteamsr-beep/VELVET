@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0b0b0b">
   <meta name="description" content="VELVET BARBERSHOP — пространство мужского стиля. Точность, характер и внимание к деталям.">
   <title>VELVET BARBERSHOP — Стиль это детали</title>
@@ -17,6 +17,7 @@
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:90px}
+    html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
     body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--body);font-size:14px;line-height:1.65;overflow-x:hidden}
     body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 
@@ -46,6 +47,7 @@
     .btn span,.btn b{position:relative;z-index:1}
     .btn:hover:after{transform:translateX(0)}
     .btn:hover{color:#111;transform:translateY(-3px)}
+    .btn.magnetic{border-radius:999px;min-height:58px;padding:0 38px;letter-spacing:.14em}
     .btn-outline{background:transparent;color:var(--cream)}
     .btn-outline:after{background:var(--gold)}
     .btn-outline:hover{color:#111}
@@ -208,9 +210,34 @@
       .booking-grid{grid-template-columns:1fr;gap:42px}
       .booking-form{grid-template-columns:1fr}
       .field.full,.form-note,.booking-form .btn{grid-column:auto}
-      .footer-top{align-items:flex-start;gap:25px;flex-direction:column}
+      .footer-top{gap:25px;flex-direction:column}
       .footer-links{flex-wrap:wrap;gap:16px}
       .footer-bottom{gap:12px;flex-direction:column}
+      /* === Mobile: центрирование текста и заголовок в одну строку === */
+      .hero-content,.section-head,.about-text,.booking-copy,.service-info,.footer-top,.footer-bottom{text-align:center}
+      .eyebrow{justify-content:center}
+      .eyebrow:before{content:"";height:1px;width:28px;background:var(--gold);opacity:.7}
+      .eyebrow:after{width:28px}
+      .nav-links{align-items:center;text-align:center}
+      .hero{text-align:center}
+      .hero h1{white-space:nowrap;font-size:9.4vw;max-width:none;letter-spacing:-.01em}
+      .hero h1 span{display:inline}
+      .hero-copy{margin:0 auto 30px}
+      .hero-bottom{justify-content:center;gap:28px}
+      .section-title{margin-left:auto;margin-right:auto}
+      .section-head p,.about-text p,.booking-copy p{margin-left:auto;margin-right:auto}
+      .stats{justify-content:center;text-align:center}
+      .contact-line{flex-direction:column;align-items:center;gap:2px;text-align:center;margin-left:auto;margin-right:auto}
+      .service-meta{justify-content:center;gap:18px}
+      .master-info{flex-direction:column;align-items:center;text-align:center;gap:6px}
+      .gallery-item:after{left:0;right:0;text-align:center}
+      .quote blockquote,.quote cite{text-align:center}
+      .field label,.form-note{text-align:center}
+      .field input,.field select{text-align:center;text-align-last:center;font-size:16px}
+      .footer-top{align-items:center}
+      .footer-links{justify-content:center}
+      .footer-bottom{align-items:center}
+      .toast{left:20px;right:20px;text-align:center}
     }
     @media(prefers-reduced-motion:reduce){
       *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -235,7 +262,7 @@
       <div class="container">
         <div class="hero-content">
           <div class="eyebrow">Премиальный барбершоп · Москва</div>
-          <h1 class="display"><span>Стиль —</span><span class="line2">это детали</span></h1>
+          <h1 class="display"><span>Стиль –</span> <span class="line2">это детали</span></h1>
           <p class="hero-copy">Больше, чем стрижка. Это атмосфера, точность движений и внимание к деталям. Пространство, где стиль становится частью характера.</p>
           <a class="btn magnetic" href="#booking"><span>Записаться на стрижку</span></a>
         </div>
@@ -337,6 +364,9 @@
   <div class="toast" id="toast" role="status">Заявка подготовлена. Скоро свяжемся с вами.</div>
 
   <script>
+    // Запрет масштабирования (pinch-zoom) на телефонах, в т.ч. iOS Safari
+    ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+    document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
     const header=document.getElementById('header');
     window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>30),{passive:true});
     const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
