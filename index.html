@@ -66,18 +66,21 @@
     .nav-links a:hover:after{transform:scaleX(1)}
     .nav-actions{display:flex;align-items:center;gap:16px}
     .nav-actions .btn{min-height:42px;padding:0 18px;font-size:9px}
+    .nav-cta{display:none}
+    .header.menu-open{background:#0b0b0b;border-color:var(--line)}
     .menu-toggle{display:none;background:none;border:0;color:var(--cream);font-size:24px}
     /* Hero */
     .hero{min-height:760px;height:100svh;max-height:1000px;position:relative;display:flex;align-items:center;overflow:hidden;background:#090909}
-    .hero-bg{position:absolute;inset:0 0 0 24%;background-image:linear-gradient(90deg,#0b0b0b 0%,rgba(11,11,11,.86) 13%,rgba(11,11,11,.18) 58%,rgba(11,11,11,.2) 100%),linear-gradient(0deg,#0b0b0b 0%,transparent 34%),url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=2200&q=88");background-size:cover;background-position:center 36%;filter:saturate(.55) contrast(1.08);transform:scale(1.04);animation:heroZoom 12s ease-out forwards}
+    .hero-bg{position:absolute;inset:0 0 0 24%;background-image:linear-gradient(90deg,#0b0b0b 0%,rgba(11,11,11,.86) 13%,rgba(11,11,11,.58) 58%,rgba(11,11,11,.55) 100%),linear-gradient(0deg,#0b0b0b 0%,transparent 34%),url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=2200&q=88");background-size:cover;background-position:center 36%;filter:saturate(.5) brightness(.6) contrast(1.08);transform:scale(1.04);animation:heroZoom 12s ease-out forwards}
     @keyframes heroZoom{to{transform:scale(1)}}
-    .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,transparent 10%,rgba(0,0,0,.4) 80%);pointer-events:none}
+    .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(0,0,0,.2) 10%,rgba(0,0,0,.6) 80%);pointer-events:none}
     .hero-content{position:relative;z-index:2;padding-top:80px;max-width:720px}
     .hero .eyebrow{margin-bottom:28px}
     .hero h1{font-size:clamp(68px,8.8vw,124px);margin:0 0 30px;line-height:.96;letter-spacing:-.025em;max-width:700px}
     .hero h1 span{display:block}
+    .hero h1,.hero-copy{text-shadow:0 2px 26px rgba(0,0,0,.65)}
     .hero h1 .line2{color:var(--gold);padding-left:clamp(0px,5vw,68px)}
-    .hero-copy{max-width:430px;color:#c3bdb3;font-size:13px;line-height:1.95;letter-spacing:.005em;margin:0 0 34px}
+    .hero-copy{max-width:430px;color:#e0dacf;font-size:13px;line-height:1.95;letter-spacing:.005em;margin:0 0 34px}
     .hero-bottom{position:absolute;z-index:2;bottom:40px;left:0;right:0;display:flex;align-items:end;justify-content:space-between}
     .hero-index{display:flex;align-items:center;gap:15px;color:var(--muted);font-family:var(--display);font-size:13px;letter-spacing:.1em}
     .hero-index:before{content:"";width:1px;height:62px;background:var(--gold)}
@@ -112,7 +115,7 @@
     .image-caption{position:absolute;z-index:2;bottom:25px;left:25px;background:rgba(8,8,8,.75);padding:12px 18px;color:var(--gold);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
     /* Masters */
     .masters{padding:110px 0;background:#11100f}
-    .masters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+    .masters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
     .master-card{position:relative;min-width:0}
     .master-photo{height:420px;overflow:hidden;background:#222}
     .master-photo img{filter:grayscale(1) brightness(.78);transition:transform .7s,filter .7s}
@@ -134,6 +137,29 @@
     .quote-mark{font-family:Georgia,serif;color:var(--gold);font-size:72px;line-height:.7}
     .quote blockquote{max-width:900px;margin:26px auto 30px;font-family:var(--display);font-size:clamp(32px,4.6vw,58px);line-height:1.16;letter-spacing:-.012em;text-transform:uppercase}
     .quote cite{font-style:normal;color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+    /* Reviews */
+    .reviews{padding:110px 0 120px;background:var(--panel-2)}
+    .rating-box{display:flex;align-items:center;gap:22px;padding:20px 28px;border:1px solid var(--line);background:#141312}
+    .rating-score{font-family:var(--display);font-size:64px;line-height:1;color:var(--gold);font-weight:500}
+    .stars{color:var(--gold);letter-spacing:.14em;font-size:15px;white-space:nowrap}
+    .stars i{font-style:normal;color:rgba(201,164,91,.28)}
+    .rating-meta small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .review{display:flex;flex-direction:column;gap:16px;padding:26px 26px 20px;background:#141312;border:1px solid rgba(201,164,91,.18);transition:border-color .3s,transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
+    .review:hover{border-color:var(--gold)}
+    .review-top{display:flex;align-items:center;gap:14px}
+    .avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#e4c47d,#80643a);color:#17130d;font-family:var(--display);font-size:19px;font-weight:600}
+    .review-name{font-weight:700;font-size:13px;color:var(--cream);line-height:1.3}
+    .review-badge{display:block;font-size:10px;color:var(--gold);letter-spacing:.03em;margin-top:2px}
+    .review-rate{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .review-date{color:var(--muted);font-size:11px}
+    .review p{margin:0;color:#d2ccc2;font-size:13px;line-height:1.8}
+    .review-reply{border-left:2px solid var(--gold);padding:2px 0 2px 14px}
+    .review-reply b{display:block;color:var(--gold);font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+    .review-reply span{color:var(--muted);font-size:12px;line-height:1.7}
+    .review-foot{margin-top:auto;display:flex;gap:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:11px}
+    .vote{display:inline-flex;align-items:center;gap:7px}
+    .vote.down svg{transform:rotate(180deg)}
     /* Booking/contact */
     .booking{padding:120px 0}
     .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px}
@@ -166,6 +192,8 @@
       .about-grid{gap:45px}
       .booking-grid{gap:45px}
       .master-photo{height:340px}
+      .masters-grid{grid-template-columns:repeat(2,1fr)}
+      .reviews-grid{grid-template-columns:repeat(2,1fr)}
       .gallery-track{grid-template-columns:repeat(4,65vw);overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
       .gallery-item,.gallery-item:nth-child(even){height:300px;margin-top:0;scroll-snap-align:start}
     }
@@ -174,12 +202,18 @@
       .container{width:calc(100% - 40px)}
       .nav{height:72px}
       .brand{font-size:23px}
-      .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#0d0d0d;padding:25px 22px 30px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line);gap:20px}
-      .nav-links.open{display:flex}
+      .nav-links{display:flex;position:fixed;top:72px;left:0;right:0;height:calc(100svh - 72px);padding:12px 28px 40px;flex-direction:column;align-items:stretch;justify-content:center;gap:0;background:rgba(10,10,10,.98);backdrop-filter:blur(18px);border-top:1px solid var(--line);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .3s,visibility .3s}
+      .nav-links.open{opacity:1;visibility:visible;transform:none}
+      .nav-links a{font-family:var(--display);font-size:clamp(26px,8vw,34px);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-align:center;padding:16px 0;border-bottom:1px solid rgba(201,164,91,.16);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s,color .25s}
+      .nav-links.open a{opacity:1;transform:none}
+      .nav-links.open a:nth-child(2){transition-delay:.04s}.nav-links.open a:nth-child(3){transition-delay:.08s}.nav-links.open a:nth-child(4){transition-delay:.12s}.nav-links.open a:nth-child(5){transition-delay:.16s}.nav-links.open a:nth-child(6){transition-delay:.2s}.nav-links.open a:nth-child(7){transition-delay:.26s}
+      .nav-links a:after{display:none}
+      .nav-links a:active{color:var(--gold)}
+      .nav-links .nav-cta{display:flex;align-items:center;justify-content:center;margin-top:32px;padding:19px 0;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:#17130d;font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.14em}
       .nav-actions .btn{display:none}
-      .menu-toggle{display:block}
-      .hero{min-height:720px;height:92svh;max-height:900px;align-items:flex-end;padding-bottom:145px}
-      .hero-bg{inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.23)),linear-gradient(0deg,#0b0b0b 0%,transparent 65%),url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=85");background-position:58% center}
+      .menu-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-size:20px;line-height:1}
+      .hero{min-height:720px;height:92svh;max-height:900px;align-items:flex-end;padding-bottom:90px}
+      .hero-bg{inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.6)),linear-gradient(0deg,#0b0b0b 0%,transparent 65%),url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=85");background-position:58% center}
       .hero-content{padding-top:100px}
       .hero .eyebrow{font-size:8px;margin-bottom:22px}
       .hero h1{font-size:clamp(58px,14.5vw,88px);line-height:1.02;letter-spacing:-.02em;margin-bottom:24px}
@@ -218,12 +252,10 @@
       .eyebrow{justify-content:center}
       .eyebrow:before{content:"";height:1px;width:28px;background:var(--gold);opacity:.7}
       .eyebrow:after{width:28px}
-      .nav-links{align-items:center;text-align:center}
       .hero{text-align:center}
       .hero h1{white-space:nowrap;font-size:9.4vw;max-width:none;letter-spacing:-.01em}
       .hero h1 span{display:inline}
       .hero-copy{margin:0 auto 30px}
-      .hero-bottom{justify-content:center;gap:28px}
       .section-title{margin-left:auto;margin-right:auto}
       .section-head p,.about-text p,.booking-copy p{margin-left:auto;margin-right:auto}
       .stats{justify-content:center;text-align:center}
@@ -238,6 +270,15 @@
       .footer-links{justify-content:center}
       .footer-bottom{align-items:center}
       .toast{left:20px;right:20px;text-align:center}
+      .reviews{padding:78px 0}
+      .rating-box{justify-content:center;margin-top:26px;padding:18px 20px}
+      .rating-score{font-size:54px}
+      .reviews-grid{grid-template-columns:repeat(6,82vw);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;gap:12px}
+      .review{scroll-snap-align:start;text-align:center;padding:24px 22px 18px}
+      .review-top{flex-direction:column;gap:10px}
+      .review-rate{flex-direction:column;gap:6px}
+      .review-reply{border-left:0;border-top:2px solid var(--gold);padding:12px 0 0}
+      .review-foot{justify-content:center}
     }
     @media(prefers-reduced-motion:reduce){
       *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -250,7 +291,7 @@
     <div class="container nav">
       <a class="brand" href="#top" aria-label="VELVET BARBERSHOP">VELVET<small>BARBERSHOP</small></a>
       <nav class="nav-links" id="navLinks">
-        <a href="#about">О нас</a><a href="#services">Услуги</a><a href="#masters">Мастера</a><a href="#gallery">Галерея</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+        <a href="#about">О нас</a><a href="#services">Услуги</a><a href="#masters">Мастера</a><a href="#gallery">Галерея</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a><a class="nav-cta" href="#booking">Записаться на стрижку</a>
       </nav>
       <div class="nav-actions"><a class="btn btn-outline" href="#booking"><span>Записаться</span></a><button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button></div>
     </div>
@@ -263,25 +304,21 @@
         <div class="hero-content">
           <div class="eyebrow">Премиальный барбершоп · Москва</div>
           <h1 class="display"><span>Стиль –</span> <span class="line2">это детали</span></h1>
-          <p class="hero-copy">Больше, чем стрижка. Это атмосфера, точность движений и внимание к деталям. Пространство, где стиль становится частью характера.</p>
+          <p class="hero-copy">Больше, чем стрижка. Это атмосфера, точность движений и внимание к деталям. Пространство, где стиль становится частью характера</p>
           <a class="btn magnetic" href="#booking"><span>Записаться на стрижку</span></a>
         </div>
-        <div class="hero-bottom">
-          <div class="hero-index">01 / 06</div>
-          <div class="scroll-note"><span class="scroll-line"></span> Листайте вниз</div>
         </div>
-      </div>
     </section>
 
     <section class="services" id="services">
       <div class="container">
         <div class="section-head reveal">
           <div><div class="eyebrow">01 / Услуги</div><h2 class="section-title">Точность<br><span class="gold">в каждой детали</span></h2></div>
-          <p>Ничего лишнего. Только мастерство, выверенная техника и результат, который говорит сам за себя.</p>
+          <p>Ничего лишнего. Только мастерство, выверенная техника и результат, который говорит сам за себя</p>
         </div>
         <div class="services-grid">
           <article class="service-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85" alt="Мужская стрижка"><div class="service-info"><div class="service-num">01 / HAIR</div><h3>Мужская стрижка</h3><div class="service-meta"><span>60 минут</span><strong>от 2 500 ₽</strong></div></div></article>
-          <article class="service-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85" alt="Моделирование бороды"><div class="service-info"><div class="service-num">02 / BEARD</div><h3>Оформление бороды</h3><div class="service-meta"><span>30 минут</span><strong>от 1 500 ₽</strong></div></div></article>
+          <article class="service-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1494873446894-adbfecfc407a?auto=format&fit=crop&w=900&q=85" alt="Стрижка бороды"><div class="service-info"><div class="service-num">02 / BEARD</div><h3>Оформление бороды</h3><div class="service-meta"><span>30 минут</span><strong>от 1 500 ₽</strong></div></div></article>
           <article class="service-card reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85" alt="Классическое бритье"><div class="service-info"><div class="service-num">03 / RITUAL</div><h3>Королевское бритьё</h3><div class="service-meta"><span>45 минут</span><strong>от 2 000 ₽</strong></div></div></article>
         </div>
       </div>
@@ -292,7 +329,7 @@
         <div class="about-text reveal">
           <div class="eyebrow">02 / Философия</div>
           <h2 class="section-title">Место<br>с <span class="gold">характером</span></h2>
-          <p>Мы создали пространство, в котором традиции барберинга встречаются с современным подходом. Здесь ценят время, уважают индивидуальность и знают цену деталям.</p>
+          <p>Мы создали пространство, в котором традиции барберинга встречаются с современным подходом. Здесь ценят время, уважают индивидуальность и знают цену деталям</p>
           <a href="#booking" class="btn btn-outline"><span>Стать частью клуба</span></a>
           <div class="stats">
             <div class="stat"><strong data-count="10">0</strong><span>лет опыта</span></div>
@@ -306,18 +343,19 @@
 
     <section class="masters" id="masters">
       <div class="container">
-        <div class="section-head reveal"><div><div class="eyebrow">03 / Команда</div><h2 class="section-title">Люди,<br><span class="gold">которым доверяют</span></h2></div><p>За каждым точным движением — годы практики, насмотренность и уважение к своему ремеслу.</p></div>
+        <div class="section-head reveal"><div><div class="eyebrow">03 / Команда</div><h2 class="section-title">Люди,<br><span class="gold">которым доверяют</span></h2></div><p>За каждым точным движением — годы практики, насмотренность и уважение к своему ремеслу</p></div>
         <div class="masters-grid">
           <article class="master-card reveal"><div class="master-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85" alt="Портрет мастера Алексея"></div><div class="master-info"><div><h3>Алексей</h3><p>Barber · 8 лет опыта</p></div><span class="master-number">01</span></div></article>
           <article class="master-card reveal"><div class="master-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85" alt="Портрет мастера Дмитрия"></div><div class="master-info"><div><h3>Дмитрий</h3><p>Top barber · 6 лет опыта</p></div><span class="master-number">02</span></div></article>
           <article class="master-card reveal"><div class="master-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85" alt="Портрет мастера Ивана"></div><div class="master-info"><div><h3>Иван</h3><p>Barber · 5 лет опыта</p></div><span class="master-number">03</span></div></article>
+          <article class="master-card reveal"><div class="master-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=85" alt="Портрет мастера Максима"></div><div class="master-info"><div><h3>Максим</h3><p>Barber · 7 лет опыта</p></div><span class="master-number">04</span></div></article>
         </div>
       </div>
     </section>
 
     <section class="gallery" id="gallery">
       <div class="container">
-        <div class="section-head reveal"><div><div class="eyebrow">04 / Галерея</div><h2 class="section-title">Результат<br><span class="gold">говорит сам</span></h2></div><p>Форма, текстура, точность. Листайте галерею, чтобы увидеть наше ремесло в деталях.</p></div>
+        <div class="section-head reveal"><div><div class="eyebrow">04 / Галерея</div><h2 class="section-title">Результат<br><span class="gold">говорит сам</span></h2></div><p>Форма, текстура, точность. Листайте галерею, чтобы увидеть наше ремесло в деталях</p></div>
       </div>
       <div class="container"><div class="gallery-track">
         <div class="gallery-item" data-label="The craft"><img loading="lazy" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85" alt="Работа барбера"></div>
@@ -327,8 +365,54 @@
       </div></div>
     </section>
 
-    <section class="quote" id="reviews">
-      <div class="container reveal"><div class="eyebrow" style="justify-content:center">05 / Отзывы</div><div class="quote-mark">“</div><blockquote>Настоящий стиль не требует объяснений. Он заметен в деталях.</blockquote><cite>— Философия VELVET</cite></div>
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">05 / Отзывы</div><h2 class="section-title">Говорят<br><span class="gold">наши гости</span></h2></div>
+          <div class="rating-box"><div class="rating-score">4,9</div><div class="rating-meta"><span class="stars">★★★★★</span><small>1 248 оценок · 326 отзывов</small></div></div>
+        </div>
+        <div class="reviews-grid">
+          <article class="review reveal">
+            <div class="review-top"><div class="avatar">А</div><div><div class="review-name">Артём К.</div><span class="review-badge">Знаток города 6 уровня</span></div></div>
+            <div class="review-rate"><span class="stars" aria-label="Оценка 5 из 5">★★★★★<i></i></span><span class="review-date">28 ноября</span></div>
+            <p>Хожу сюда уже полгода, к Алексею. Стрижка держит форму больше месяца и укладывается сама. Атмосфера отличная: тёмное дерево, кожа, виски в баре. Рекомендую</p>
+            <div class="review-reply"><b>Ответ VELVET</b><span>Артём, спасибо за доверие! Ждём вас на следующую стрижку</span></div>
+            <div class="review-foot"><span class="vote"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>24</span><span class="vote down"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>1</span></div>
+          </article>
+          <article class="review reveal">
+            <div class="review-top"><div class="avatar">М</div><div><div class="review-name">Михаил Л.</div><span class="review-badge">Знаток города 3 уровня</span></div></div>
+            <div class="review-rate"><span class="stars" aria-label="Оценка 5 из 5">★★★★★<i></i></span><span class="review-date">14 ноября</span></div>
+            <p>Делал королевское бритьё перед свадьбой. Горячее полотенце, опасная бритва, ни одного пореза и никакого раздражения. Иван всё объяснял по ходу. Оно того стоит</p>
+            <div class="review-foot"><span class="vote"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>18</span><span class="vote down"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>0</span></div>
+          </article>
+          <article class="review reveal">
+            <div class="review-top"><div class="avatar">С</div><div><div class="review-name">Сергей В.</div><span class="review-badge">Знаток города 8 уровня</span></div></div>
+            <div class="review-rate"><span class="stars" aria-label="Оценка 5 из 5">★★★★★<i></i></span><span class="review-date">2 ноября</span></div>
+            <p>Лучший барбершоп в центре. Записался через сайт, подтвердили за пять минут, пришёл вовремя и сразу сел в кресло. Борода после Дмитрия выглядит именно так, как я хотел</p>
+            <div class="review-reply"><b>Ответ VELVET</b><span>Сергей, спасибо! Дмитрий передаёт привет и ждёт вас через месяц</span></div>
+            <div class="review-foot"><span class="vote"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>37</span><span class="vote down"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>2</span></div>
+          </article>
+          <article class="review reveal">
+            <div class="review-top"><div class="avatar">А</div><div><div class="review-name">Андрей П.</div><span class="review-badge">Знаток города 2 уровня</span></div></div>
+            <div class="review-rate"><span class="stars" aria-label="Оценка 4 из 5">★★★★<i>★</i></span><span class="review-date">19 октября</span></div>
+            <p>Всё понравилось: стрижка, сервис, чай. Единственное, в выходные нужно записываться за несколько дней, ближайших окон нет. Но это скорее плюс заведению</p>
+            <div class="review-reply"><b>Ответ VELVET</b><span>Андрей, спасибо за отзыв! Мы добавляем окна на выходные и скоро расширим график</span></div>
+            <div class="review-foot"><span class="vote"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>9</span><span class="vote down"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>2</span></div>
+          </article>
+          <article class="review reveal">
+            <div class="review-top"><div class="avatar">Н</div><div><div class="review-name">Никита Р.</div><span class="review-badge">Знаток города 4 уровня</span></div></div>
+            <div class="review-rate"><span class="stars" aria-label="Оценка 5 из 5">★★★★★<i></i></span><span class="review-date">7 октября</span></div>
+            <p>Пришёл с фотографией из интернета. Мастер сразу сказал, что подойдёт моей форме головы, а что нет, и предложил свой вариант. Получилось лучше, чем на картинке</p>
+            <div class="review-foot"><span class="vote"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>31</span><span class="vote down"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>1</span></div>
+          </article>
+          <article class="review reveal">
+            <div class="review-top"><div class="avatar">Д</div><div><div class="review-name">Денис М.</div><span class="review-badge">Знаток города 5 уровня</span></div></div>
+            <div class="review-rate"><span class="stars" aria-label="Оценка 5 из 5">★★★★★<i></i></span><span class="review-date">23 сентября</span></div>
+            <p>Ходили вдвоём с братом на комплекс: стрижка и борода. Работали аккуратно и без спешки, цена честная. Теперь ходим только сюда</p>
+            <div class="review-foot"><span class="vote"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>12</span><span class="vote down"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.6 0 2.6 1.1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>0</span></div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="booking" id="booking">
@@ -336,7 +420,7 @@
         <div class="booking-copy reveal" id="contacts">
           <div class="eyebrow">06 / Запись</div>
           <h2 class="section-title">Твоё время<br><span class="gold">выглядеть иначе</span></h2>
-          <p>Выбери удобное время. Мы свяжемся с тобой, чтобы подтвердить запись.</p>
+          <p>Выбери удобное время. Мы свяжемся с тобой, чтобы подтвердить запись</p>
           <div class="contact-line"><span>Телефон</span><a href="tel:+74951234567">+7 (495) 123-45-67</a></div>
           <div class="contact-line"><span>Адрес</span><span>Москва, ул. Большая Никитская, 22</span></div>
           <div class="contact-line"><span>График</span><span>Ежедневно · 10:00–22:00</span></div>
@@ -345,10 +429,10 @@
           <div class="field"><label for="name">Ваше имя</label><input id="name" name="name" placeholder="Как к вам обращаться" required minlength="2"></div>
           <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div>
           <div class="field"><label for="service">Услуга</label><select id="service" name="service" required><option value="">Выберите услугу</option><option>Мужская стрижка</option><option>Оформление бороды</option><option>Королевское бритьё</option><option>Комплекс</option></select></div>
-          <div class="field"><label for="master">Мастер</label><select id="master" name="master"><option>Любой мастер</option><option>Алексей</option><option>Дмитрий</option><option>Иван</option></select></div>
+          <div class="field"><label for="master">Мастер</label><select id="master" name="master"><option>Любой мастер</option><option>Алексей</option><option>Дмитрий</option><option>Иван</option><option>Максим</option></select></div>
           <div class="field"><label for="date">Дата</label><input id="date" name="date" type="date" required></div>
           <div class="field"><label for="time">Время</label><select id="time" name="time" required><option value="">Выберите время</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select></div>
-          <div class="form-note">Нажимая «Отправить заявку», вы соглашаетесь на обработку персональных данных.</div>
+          <div class="form-note">Нажимая «Отправить заявку», вы соглашаетесь на обработку персональных данных</div>
           <button class="btn" type="submit"><span>Отправить заявку</span></button>
         </form>
       </div>
@@ -361,7 +445,7 @@
       <div class="footer-bottom"><span>© <span id="year"></span> VELVET BARBERSHOP. ALL RIGHTS RESERVED.</span><span>BUILT ON CHARACTER.</span></div>
     </div>
   </footer>
-  <div class="toast" id="toast" role="status">Заявка подготовлена. Скоро свяжемся с вами.</div>
+  <div class="toast" id="toast" role="status">Заявка подготовлена. Скоро свяжемся с вами</div>
 
   <script>
     // Запрет масштабирования (pinch-zoom) на телефонах, в т.ч. iOS Safari
@@ -370,8 +454,10 @@
     const header=document.getElementById('header');
     window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>30),{passive:true});
     const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
-    menuToggle.addEventListener('click',()=>{navLinks.classList.toggle('open');menuToggle.textContent=navLinks.classList.contains('open')?'×':'☰'});
-    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.textContent='☰'}));
+    const setMenu=o=>{navLinks.classList.toggle('open',o);header.classList.toggle('menu-open',o);document.body.style.overflow=o?'hidden':'';menuToggle.textContent=o?'×':'☰';menuToggle.setAttribute('aria-expanded',o)};
+    menuToggle.addEventListener('click',()=>setMenu(!navLinks.classList.contains('open')));
+    window.addEventListener('resize',()=>{if(innerWidth>680)setMenu(false)});
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
     const counterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target,target=+el.dataset.count,start=performance.now(),duration=1300;function tick(now){const p=Math.min((now-start)/duration,1);el.textContent=Math.floor(target*(1-Math.pow(1-p,3)))+(target===12?'':'');if(p<1)requestAnimationFrame(tick);else el.textContent=target+(target===12?'K+':'+')}requestAnimationFrame(tick);counterObserver.unobserve(el)}}),{threshold:.6});
